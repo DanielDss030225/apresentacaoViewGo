@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade do Thoth</title>
+    <meta name="description" content="Política de Privacidade do Thoth: tratamento de dados no Thoth Web na intranet, aplicativo móvel e extensão de navegador integrada ao REDS e ao SIDS.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #f5f7f9;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f0f4f8;
+            --bg-callout: #fff8e6;
+            --border-callout: #e0a800;
+            --text-primary: #1f2937;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --accent: #0f4c81;
+            --accent-hover: #0a365c;
+            --accent-soft: #e8f1f8;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .topbar {
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .brand-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-title {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .brand-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .topbar-badge {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            padding: 6px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .page-container {
+            max-width: 960px;
+            margin: 36px auto 64px;
+            padding: 0 24px;
+        }
+
+        .hero-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            padding: 40px 40px 32px;
+            margin-bottom: 24px;
+        }
+
+        .hero-card h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.25;
+            margin-bottom: 16px;
+        }
+
+        .hero-intro {
+            font-size: 17px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .platform-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .platform-tag {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent);
+            background-color: var(--accent-soft);
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+
+        .toc-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            padding: 24px 32px;
+            margin-bottom: 24px;
+        }
+
+        .toc-title {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+
+        .toc-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 8px 20px;
+        }
+
+        .toc-list a {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 3px 0;
+        }
+
+        .toc-list a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        .policy-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            padding: 16px 40px;
+        }
+
+        .policy-section {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border-color);
+            scroll-margin-top: 88px;
+        }
+
+        .policy-section:last-child {
+            border-bottom: none;
+        }
+
+        .policy-section h2 {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 14px;
+            line-height: 1.35;
+        }
+
+        .policy-section p {
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+            font-size: 15.5px;
+        }
+
+        .policy-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .policy-list {
+            margin: 12px 0 16px 22px;
+            color: var(--text-secondary);
+            font-size: 15.5px;
+        }
+
+        .policy-list li {
+            margin-bottom: 8px;
+            padding-left: 4px;
+        }
+
+        .policy-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .platform-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .platform-item {
+            background: var(--bg-subtle);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+            padding: 16px 20px;
+        }
+
+        .platform-item h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .platform-item p {
+            margin-bottom: 0;
+            font-size: 15px;
+        }
+
+        .callout {
+            background: var(--bg-callout);
+            border-left: 4px solid var(--border-callout);
+            border-radius: 0 8px 8px 0;
+            padding: 14px 18px;
+            margin-top: 14px;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .external-link {
+            color: var(--accent);
+            font-weight: 500;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .external-link:hover {
+            color: var(--accent-hover);
+        }
+
+        .footer {
+            max-width: 960px;
+            margin: 0 auto 48px;
+            padding: 0 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13.5px;
+        }
+
+        @media (max-width: 640px) {
+            .topbar-inner {
+                padding: 14px 16px;
+            }
+
+            .topbar-badge {
+                display: none;
+            }
+
+            .page-container {
+                margin: 20px auto 40px;
+                padding: 0 16px;
+            }
+
+            .hero-card {
+                padding: 24px 20px;
+            }
+
+            .hero-card h1 {
+                font-size: 24px;
+            }
+
+            .toc-card {
+                padding: 20px;
+            }
+
+            .policy-card {
+                padding: 8px 20px;
+            }
+
+            .policy-section {
+                padding: 22px 0;
+            }
+
+            .policy-section h2 {
+                font-size: 19px;
+            }
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+            }
+
+            .topbar {
+                position: static;
+                border-bottom: 1px solid #cccccc;
+            }
+
+            .toc-card {
+                display: none;
+            }
+
+            .hero-card,
+            .policy-card {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+            }
+
+            .policy-section {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <span class="brand-badge" aria-hidden="true">T</span>
+                <div class="brand-text">
+                    <span class="brand-title">Thoth</span>
+                    <span class="brand-subtitle">Política de Privacidade</span>
+                </div>
+            </div>
+            <span class="topbar-badge">Uso Institucional • PMMG</span>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <section class="hero-card">
+            <h1>Política de Privacidade do Thoth</h1>
+            <p class="hero-intro">
+                Esta política explica como dados pessoais podem ser tratados durante o uso do Thoth Web na intranet, do aplicativo móvel e da extensão de navegador integrada ao REDS e ao SIDS.
+            </p>
+            <div class="platform-tags" aria-label="Plataformas abrangidas">
+                <span class="platform-tag">Thoth Web (Intranet)</span>
+                <span class="platform-tag">Aplicativo Móvel</span>
+                <span class="platform-tag">Extensão de Navegador (REDS / SIDS)</span>
+            </div>
+        </section>
+
+        <nav class="toc-card" aria-label="Índice da política">
+            <div class="toc-title">Sumário</div>
+            <ul class="toc-list">
+                <li><a href="#abrangencia">1. Abrangência e finalidade</a></li>
+                <li><a href="#responsavel">2. Responsável pelo tratamento</a></li>
+                <li><a href="#dados-tratados">3. Dados tratados</a></li>
+                <li><a href="#plataformas">4. Como cada plataforma utiliza os dados</a></li>
+                <li><a href="#integracoes-ia">5. Integrações e inteligência artificial</a></li>
+                <li><a href="#armazenamento-seguranca">6. Armazenamento, conservação e segurança</a></li>
+                <li><a href="#compartilhamento">7. Compartilhamento</a></li>
+                <li><a href="#direitos-solicitacoes">8. Direitos e solicitações</a></li>
+                <li><a href="#atualizacoes">9. Atualizações desta política</a></li>
+            </ul>
+        </nav>
+
+        <article class="policy-card">
+            <section id="abrangencia" class="policy-section">
+                <h2>1. Abrangência e finalidade</h2>
+                <p>
+                    As plataformas apoiam a autenticação dos usuários, a consulta e o preenchimento de informações, a elaboração e a administração de registros, o uso de modelos de históricos, a sincronização de dados, a auditoria e a segurança dos serviços institucionais.
+                </p>
+            </section>
+
+            <section id="responsavel" class="policy-section">
+                <h2>2. Responsável pelo tratamento</h2>
+                <p>
+                    O tratamento ocorre no contexto dos serviços institucionais da Polícia Militar de Minas Gerais. A unidade responsável por cada operação e o encarregado pelo tratamento de dados pessoais devem ser consultados pelos canais oficiais da PMMG, especialmente para solicitações sobre registros REDS e dados de terceiros.
+                </p>
+            </section>
+
+            <section id="dados-tratados" class="policy-section">
+                <h2>3. Dados tratados</h2>
+                <p>De acordo com as funções utilizadas, podem ser tratados:</p>
+                <ul class="policy-list">
+                    <li>dados de identificação funcional do usuário, como nome, matrícula e unidade;</li>
+                    <li>informações de autenticação e sessão, incluindo tokens necessários para validar o acesso;</li>
+                    <li>dados inseridos em registros REDS sobre ocorrências e pessoas envolvidas, como nome, documentos, endereço, contatos e informações relacionadas ao fato;</li>
+                    <li>textos, modelos, respostas, imagens e áudios que o usuário decida registrar, anexar, consultar ou processar;</li>
+                    <li>dados técnicos e de auditoria, como ações realizadas, horários, erros e informações necessárias à manutenção e proteção dos serviços.</li>
+                </ul>
+                <div class="callout">
+                    O usuário deve acessar somente dados necessários ao exercício de suas atribuições e observar as regras institucionais de sigilo e acesso a registros policiais.
+                </div>
+            </section>
+
+            <section id="plataformas" class="policy-section">
+                <h2>4. Como cada plataforma utiliza os dados</h2>
+                <div class="platform-grid">
+                    <div class="platform-item">
+                        <h3>Thoth Web na intranet</h3>
+                        <p>
+                            Utiliza a sessão institucional para permitir o acesso às funções web, consultar e salvar modelos de histórico, registrar alterações e utilizar integrações habilitadas pelo sistema.
+                        </p>
+                    </div>
+                    <div class="platform-item">
+                        <h3>Aplicativo móvel</h3>
+                        <p>
+                            Utiliza autenticação institucional e pode guardar localmente preferências, referências de registros e dados necessários às funções disponíveis no aparelho. As informações podem ser sincronizadas com os serviços institucionais quando a função correspondente for utilizada.
+                        </p>
+                    </div>
+                    <div class="platform-item">
+                        <h3>Extensão de navegador</h3>
+                        <p>
+                            Atua nas páginas autorizadas do REDS/SIDS para apoiar o preenchimento, a consulta e a administração de informações. Pode manter dados de sessão e estado de funcionamento no armazenamento local do navegador e comunicar-se com o backend Thoth para executar as funções solicitadas.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="integracoes-ia" class="policy-section">
+                <h2>5. Integrações e inteligência artificial</h2>
+                <p>
+                    Quando necessário à função escolhida, os sistemas podem consultar serviços institucionais da PMMG, como autenticação, SIDS e DataHub, e enviar informações ao backend Thoth para processamento e armazenamento.
+                </p>
+                <p>
+                    Se o usuário solicitar recursos de inteligência artificial, o texto ou áudio selecionado poderá ser enviado ao backend e aos serviços de IA configurados para gerar ou transcrever conteúdo.
+                </p>
+                <div class="callout">
+                    A IA fornece apoio e pode cometer erros: o usuário deve revisar o resultado e confirmar sua correção antes de utilizá-lo em um registro. Não inclua informações que não sejam necessárias à tarefa.
+                </div>
+            </section>
+
+            <section id="armazenamento-seguranca" class="policy-section">
+                <h2>6. Armazenamento, conservação e segurança</h2>
+                <p>
+                    Dados podem permanecer no dispositivo, no navegador ou nos bancos de dados institucionais, conforme a função utilizada. Tokens locais são usados para autenticação e devem ser removidos ao encerrar a sessão ou conforme os mecanismos de expiração aplicáveis. Registros e trilhas de auditoria seguem os prazos legais, arquivísticos e operacionais definidos pela instituição.
+                </p>
+                <p>
+                    São aplicados controles de acesso e medidas técnicas e administrativas compatíveis com os serviços. O usuário também deve proteger o aparelho e a estação de trabalho, não compartilhar credenciais e encerrar sessões em dispositivos compartilhados.
+                </p>
+            </section>
+
+            <section id="compartilhamento" class="policy-section">
+                <h2>7. Compartilhamento</h2>
+                <p>
+                    Os dados podem ser compartilhados entre as próprias plataformas e com sistemas institucionais ou prestadores envolvidos na operação, hospedagem, suporte e processamento das funções solicitadas, sempre conforme as competências, autorizações e regras aplicáveis. O Thoth não se destina à comercialização de dados nem à publicidade comportamental.
+                </p>
+            </section>
+
+            <section id="direitos-solicitacoes" class="policy-section">
+                <h2>8. Direitos e solicitações</h2>
+                <p>
+                    O titular pode solicitar informações sobre o tratamento de seus dados e exercer os direitos previstos na legislação aplicável, observadas as regras próprias dos registros policiais e as hipóteses legais de conservação ou restrição de acesso. As solicitações devem ser encaminhadas pelos canais oficiais da PMMG, ao setor responsável ou ao encarregado pelo tratamento de dados pessoais.
+                </p>
+                <p>
+                    <a class="external-link" href="https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares" target="_blank" rel="noopener noreferrer">
+                        Consulte também as orientações da ANPD sobre os direitos dos titulares.
+                    </a>
+                </p>
+            </section>
+
+            <section id="atualizacoes" class="policy-section">
+                <h2>9. Atualizações desta política</h2>
+                <p>
+                    Esta política pode ser atualizada quando houver mudanças nas plataformas, nas integrações ou nas regras institucionais aplicáveis. A versão vigente será disponibilizada nesta página.
+                </p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="footer">
+        <p>Política de Privacidade do Thoth • Serviços institucionais no contexto da Polícia Militar de Minas Gerais (PMMG)</p>
+    </footer>
+</body>
+
+</html>
+
